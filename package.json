@@ -1,0 +1,28 @@
+{
+  "name": "dsh-quiet-desk",
+  "version": "1.0.0",
+  "author": "xiaoming5029-arch",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaoming5029-arch/dsh-quiet-desk.git"
+  },
+  "description": "Quiet Desk · 为 DeepSeek Harness 提供 Codex 风格的侧栏、对话和输入框，跟随系统明暗模式。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "engines": { "dsh": ">=0.3.0-rc.2 <0.4.0" },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-client-ui-theme"]
+    }
+  }
+}
