@@ -1,3 +1,8 @@
+- id: ui-theme
+  name: "@deepseek-ai/dsh-client-ui-theme"
+  config:
+    fontSize: 16
+    codeFontSize: 16
 - insert:
     - id: dsh-quiet-desk
       name: dsh-quiet-desk

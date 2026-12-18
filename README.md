@@ -21,8 +21,11 @@ https://github.com/xiaoming5029-arch/dsh-quiet-desk
 ## 外观
 
 - 浅色模式使用米白色侧栏（`#FAFAEF`）、深灰文字（`#474846`）、灰色分组标题（`#8C8D87`）和白色主区。深色模式使用暖炭灰色侧栏。
-- 侧栏文字为 16px。优先保留 Harness 的自定义正文字体，未指定时在 Windows 上使用 Segoe UI 系列和微软雅黑 UI。代码和终端继续使用原有的等宽字体设置。
+- 侧栏文字为 16px。对话正文和代码默认均为 16px，行高分别为 26px 和 24px。Windows 上默认使用 Segoe UI 和微软雅黑 UI，代码优先使用 Consolas。
+- Harness 中已保存的字号和字体设置优先。要匹配下图，在「设置 → 通用」中将正文和代码字号分别设为 16。终端字体和字号不变。
 - 新会话页将工作区和模式选择移到输入框下方。已有对话保留手动调整的阅读宽度。
+
+![JSON、SQL、纯文本和行内代码示例](assets/code.png)
 
 ## 兼容性
 
@@ -36,7 +39,7 @@ https://github.com/xiaoming5029-arch/dsh-quiet-desk
 
 ## English
 
-Quiet Desk is a community theme for DeepSeek Harness 0.3. It pairs a cream sidebar with a white conversation area in light mode and switches to charcoal in dark mode. Sidebar text uses 16px type with Chinese font fallbacks. Workspace and mode controls sit below the new-chat composer.
+Quiet Desk is a community theme for DeepSeek Harness 0.3. It pairs a cream sidebar with a white conversation area in light mode and switches to charcoal in dark mode. Sidebar labels, conversation text and code default to 16px. Saved text and code preferences take priority. Workspace and mode controls sit below the new-chat composer.
 
 Open **Plugins → Add plugin → Install third-party plugin** and enter the repository URL above. No build step is required. If you install from an extracted ZIP, keep the local directory in place. Disable Quiet Desk to restore the previous appearance.
 

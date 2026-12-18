@@ -26,9 +26,9 @@
     "--dsw-alias-border-l4": pair("#00000030", "#ffffff36"),
     "--dsw-alias-interactive-bg-hover": hover,
     "--dsw-alias-interactive-bg-active": pair("#00000010", "#ffffff1a"),
-    "--dsw-alias-markdown-code-block": pair("#f8f8f8", "#171717"),
-    "--dsw-alias-markdown-code-block-banner": pair("#f2f2f2", "#282828"),
-    "--dsw-alias-markdown-inline-code": pair("#f1f1f1", "#383838"),
+    "--dsw-alias-markdown-code-block": pair("#f2f2f2", "#292929"),
+    "--dsw-alias-markdown-code-block-banner": pair("#f2f2f2", "#292929"),
+    "--dsw-alias-markdown-inline-code": pair("#eaeaea", "#383838"),
     "--dsw-specific-sidebar-fill": sidebar,
     "--dsw-specific-sidebar-tint": sidebar,
     "--dsw-specific-sidebar-wash-top": clear,
@@ -43,9 +43,39 @@
 
   const css = `
     html body {
-      --dsw-font-family: var(--dsh-font-family-text, "Segoe UI Variable Text"),
+      --dsw-font-family: var(--dsh-font-family-text, -apple-system), BlinkMacSystemFont,
         "Segoe UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      --ds-font-family-code: var(--dsh-font-family-code, ui-monospace),
+        "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono",
+        "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", monospace;
       font-family: var(--dsw-font-family);
+    }
+    body [data-conversation-content] p > code,
+    body [data-conversation-content] li > code {
+      font-size: var(--dsh-code-font-size, 16px) !important;
+      line-height: 1.25;
+      border: 0;
+      border-radius: 6px;
+      padding-inline: 5px;
+    }
+    body [data-conversation-content] .md-code-block {
+      --dsl-code-block-border-radius: 20px;
+      border: 1px solid var(--dsw-alias-border-l1);
+      --shiki-token-keyword: light-dark(#a62652, #ff9bad);
+      --shiki-token-string: light-dark(#19623e, #9cdca8);
+      --shiki-token-constant: light-dark(#1456a0, #8dbfff);
+      --shiki-token-comment: light-dark(#626870, #a8afb9);
+    }
+    body [data-conversation-content] .md-code-block [data-code-block-banner] {
+      padding: 11px 16px 7px 20px;
+      font: 500 14px/20px var(--dsw-font-family);
+    }
+    body .md-code-block [data-code-block-banner] :is([class*="_language"], [class*="_infostring"]) {
+      color: var(--dsw-alias-label-primary);
+      font: inherit;
+    }
+    body [data-conversation-content] .md-code-block[data-code-wrap]:not([class*="_diffFence"]) pre {
+      padding: 5px 20px 14px;
     }
     body [class$="_sidebarCol"]:has([data-sidebar-scrollport]) {
       --dsw-alias-label-primary: light-dark(#474846, #deded9);
